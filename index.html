@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo Bendito Celular</title>
+<meta name="claude:search" content="Catálogo de una tienda de tecnología con celulares, consolas y accesorios. El cliente filtra por marca o busca un modelo, elige la memoria, ve el precio de contado y las cuotas con tarjeta, y consulta por WhatsApp. Fondo oscuro con circuitos y tira de luz neón, con estilos alternativos minimalista, consola, gamer, aero y retro. También: tienda online, lista de precios para clientes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&family=Orbitron:wght@600;800&family=Tilt+Neon&family=Inter:wght@400;600&family=Outfit:wght@200;300;600&family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1c1c);--ink:light-dark(#161515,#f5f3f2);--soft:light-dark(#5d5957,#bdb8b5);--line:light-dark(#dedad8,#454140);--pic:light-dark(#efedec,#2b2929);--rosa:#fdd2fb;--gris:#3b3838;--wa:#0b7a43}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.abril{font-family:"League Spartan",Archivo,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+.band{padding-inline:max(4vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.soft{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--wa);color:#fff;font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--gris) url(fondo.webp) center/cover;color:#fff;padding-block:22px 34px}
+header img{display:block;height:clamp(64px,11vw,104px);max-width:100%;object-fit:contain;object-position:left}
+header h1{font-size:clamp(36px,7vw,64px);margin-top:26px;max-width:15em;text-wrap:balance}
+header p{margin-top:10px;max-width:38em}
+</style>
+<header class="band"><div><img src="logo.webp" alt="Bendito Celular, Tienda de Tecnología"><h1>Encontrá tu próximo celu</h1><p>Elegí el modelo, mirá el precio y en cuántas cuotas lo querés. Después nos escribís y lo coordinamos.</p></div></header>
+<div class="neon"></div>
+
+<style>
+#filtro{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+#marcas{display:flex;gap:8px;overflow-x:auto;padding:3px;scrollbar-width:none}#marcas button{flex:none;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:99px;background:none;font-weight:600}#marcas button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#bus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px) minmax(0,190px);gap:10px;padding-block:18px 4px}#bus label{font-size:14px;font-weight:600}#bus input,#bus select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:400}
+@media(max-width:640px){#bus{grid-template-columns:1fr 1fr}#bus label:first-child{grid-column:1/-1}}
+</style>
+<nav id="filtro" class="band" aria-label="Marcas"><div id="marcas"></div></nav>
+<div class="band"><div id="bus"><label for="q">Buscar<input id="q" type="search" placeholder="g56, iphone 17, note 15…" autocomplete="off"></label><label for="hasta">Precio<select id="hasta"><option value="">Todos</option><option value="400000">Hasta $400.000</option><option value="600000">Hasta $600.000</option><option value="800000">Hasta $800.000</option><option value="1200000">Hasta $1.200.000</option></select></label><label for="orden">Ordenar<select id="orden"><option value="marca">Por marca</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></label></div></div>
+
+<style>
+#lista h2{font-size:30px;margin:30px 0 14px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:22px 16px}
+.eq{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.foto{width:100%;aspect-ratio:1/1.08;border-radius:16px;background:var(--pic);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:14px;overflow:hidden;position:relative}.foto img{width:100%;height:100%;object-fit:contain;transition:transform .2s}.eq:hover .foto img{transform:scale(1.04)}
+.foto svg{height:74%;max-width:74%;color:var(--soft)}.of{position:absolute;top:10px;left:10px;background:#161515;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px}
+.eq h3{font-size:20px}.precio{font-family:"League Spartan",Archivo,sans-serif;font-weight:800;font-size:21px;line-height:1.2;background:var(--rosa);color:#161515;padding:4px 10px;border-radius:10px;white-space:nowrap}.precio small{font:600 13px Archivo,sans-serif}.precio.con{background:var(--pic);color:var(--ink);font:600 15px/1.4 Archivo,sans-serif}
+#nada{padding:56px 0;text-align:center}#nada .wa{margin-top:16px}
+</style>
+<main class="band"><div id="lista"></div><div id="nada" hidden><h2>No lo tenemos cargado</h2><p class="soft">Preguntanos igual: muchas veces lo conseguimos.</p><a class="wa" id="waN" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></main>
+
+<style>
+footer{margin-top:56px;background:var(--gris) url(fondo.webp) center/cover;color:#fff;padding-block:34px}footer>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}footer a{color:#fff}footer h2{font-size:22px;margin-bottom:6px}
+#nota{padding-block:18px 28px}
+</style>
+<div class="neon"></div>
+<footer class="band"><div><div><h2>El local</h2><p>Av. San Martín 5116<br>Río Ceballos, Córdoba</p></div><div><h2>WhatsApp</h2><p><a id="waF" target="_blank" rel="noopener">3543-659379</a></p></div><div><h2>Instagram</h2><p><a href="https://www.instagram.com/benditocelular/" target="_blank" rel="noopener">@benditocelular</a></p></div><div><h2>Servicio técnico</h2><p>Celulares, computadoras, consolas y joysticks</p></div></div></footer>
+<div class="band"><div><p id="nota" class="soft"></p><div id="pinB" hidden style="max-width:320px;margin:24px auto;padding:20px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;text-align:center;font:16px system-ui"><b>Panel de colores</b><p style="margin:10px 0">Ingresá el PIN</p><input id="pinI" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="font-size:22px;width:9em;text-align:center;padding:8px;border-radius:10px;border:0"> <button id="pinOk" type="button" style="font-size:18px;padding:8px 14px;border-radius:10px;border:0;margin-top:10px">Entrar</button><p id="pinM" style="min-height:1.2em;color:#ffb4b4"></p></div>
+<div id="palB" hidden><b>Qué ven los clientes</b><div id="cats" class="pal"></div><b style="display:block;margin-top:18px">Estilo del catálogo</b><div id="skn" class="pal"></div><b style="display:block;margin-top:18px">Colores</b><p class="soft">Probá combinaciones: solo cambian lo que ves vos. Cuando te guste una, tocá el botón de abajo y queda elegida para la próxima actualización.</p><div id="pal" class="pal"></div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px"><button type="button" id="elegir" class="wa">Usar esta combinación para los clientes</button><span id="eok" role="status" class="soft"></span></div></div></div></div>
+
+<style>
+dialog{width:min(860px,100vw);max-width:none;max-height:94dvh;margin:auto;padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000b}
+#fi{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}#fi>.foto{border-radius:0;aspect-ratio:auto;min-height:100%;padding:28px}#fi>.foto svg{height:min(340px,60%)}#fi>.foto img{max-height:460px}
+#inf{padding:26px;display:grid;gap:16px;align-content:start}#inf h2{font-size:34px;padding-right:44px}#vs{display:grid;gap:8px}#vs button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;text-align:left;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:none}#vs button[aria-pressed=true]{border:2px solid var(--ink);padding:9px 13px;font-weight:600}
+#pr{font-size:36px;background:var(--rosa);color:#161515;border-radius:14px;padding:8px 16px;justify-self:start}#cu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:6px}#cu div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}#cu b{display:block;font-size:18px;white-space:nowrap}
+#x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px;z-index:2}
+@media(max-width:640px){dialog{width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0}#fi{grid-template-columns:1fr}#fi>.foto{height:230px;min-height:0;padding:18px}#fi>.foto svg{height:190px}#fi>.foto img{max-height:200px}#inf{padding:20px 16px 24px}#inf h2{font-size:28px;padding:0}}
+</style>
+<dialog id="dlg" aria-labelledby="nm"><button id="x" type="button" aria-label="Cerrar">×</button><div id="fi"><div class="foto" id="ff"></div><div id="inf"><h2 id="nm"></h2><div id="vs"></div><div class="abril" id="pr"></div><p class="soft" id="pn"></p><div id="cub"><b>Con tarjeta de crédito</b><div id="cu"></div></div><a class="wa" id="waE" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div></dialog>
+
+<style>
+/* Modo local: oscuro, circuitos y la tira neón del local */
+:root,:root[data-theme]{color-scheme:dark;--bg:#0f0f10;--ink:#f4f4f5;--soft:#a5a5ab;--line:#2c2c31;--pic:#1b1b1e;--c1:#ffffff;--c2:#c9a7ff;--c3:#8b4dff;--neon:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c2),var(--c1));--rosa:color-mix(in srgb,var(--c2) 38%,#fff)}
+.neon{height:5px;background:var(--neon);box-shadow:0 0 18px color-mix(in srgb,var(--c1) 55%,transparent),0 0 34px color-mix(in srgb,var(--c3) 45%,transparent)}
+header{background:radial-gradient(circle at 88% 10%,color-mix(in srgb,var(--c3) 38%,transparent),transparent 42%),radial-gradient(circle at 70% 120%,color-mix(in srgb,var(--c2) 28%,transparent),transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='190'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M0 30h60l20 20h70'/%3E%3Cpath d='M280 96h-54l-20-20h-46'/%3E%3Cpath d='M40 190v-40l20-20h56'/%3E%3Cpath d='M206 0v28l20 20h54'/%3E%3Cpath d='M0 128h30l16 16h46'/%3E%3Cpath d='M150 190v-24l18-18h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.45'%3E%3Ccircle cx='150' cy='50' r='4'/%3E%3Ccircle cx='160' cy='76' r='4'/%3E%3Ccircle cx='116' cy='130' r='4'/%3E%3Ccircle cx='92' cy='144' r='4'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='208' cy='148' r='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/280px 190px,#161618;padding-block:24px 40px}
+header h1{text-shadow:0 2px 24px #0008}
+footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='190'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M0 30h60l20 20h70'/%3E%3Cpath d='M280 96h-54l-20-20h-46'/%3E%3Cpath d='M40 190v-40l20-20h56'/%3E%3Cpath d='M206 0v28l20 20h54'/%3E%3Cpath d='M0 128h30l16 16h46'/%3E%3Cpath d='M150 190v-24l18-18h40'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.45'%3E%3Ccircle cx='150' cy='50' r='4'/%3E%3Ccircle cx='160' cy='76' r='4'/%3E%3Ccircle cx='116' cy='130' r='4'/%3E%3Ccircle cx='92' cy='144' r='4'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='208' cy='148' r='4'/%3E%3C/g%3E%3C/svg%3E") 0 0/280px 190px,#161618}
+#filtro{background:#0f0f10ee;backdrop-filter:blur(8px)}
+#marcas button{border-color:#3a3a40;background:#18181b}#marcas button:hover{border-color:var(--c2)}#marcas button[aria-pressed=true]{background:var(--neon);color:#0f0f10;border-color:transparent}
+#bus input,#bus select{background:#18181b;border-color:#2f2f35}
+#lista h2{display:flex;align-items:center;gap:14px}#lista h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--c2),color-mix(in srgb,var(--c3) 35%,transparent),transparent)}
+.eq{background:#18181b;border:1px solid #26262b;border-radius:20px;padding:10px 10px 14px;transition:border-color .2s,box-shadow .2s,transform .2s}.eq:hover,.eq:focus-visible{border-color:var(--c2);box-shadow:0 0 0 1px var(--c2),0 10px 34px color-mix(in srgb,var(--c2) 22%,transparent);transform:translateY(-3px)}
+.foto{background:radial-gradient(circle at 50% 38%,#34343a,#1b1b1e 70%)}.foto svg{color:#6c6c74}.eq h3{padding-inline:4px}.eq .precio{margin-inline:4px}.eq .soft{padding-inline:4px}
+.of{background:var(--neon);color:#0f0f10}@media(max-width:400px){.eq .precio{font-size:18px;max-width:100%;white-space:normal}.eq h3{font-size:18px}}.precio{box-shadow:0 0 18px color-mix(in srgb,var(--rosa) 30%,transparent)}
+dialog{background:#141416;border:1px solid #2c2c31}#fi>.foto{background:radial-gradient(circle at 50% 40%,#3a3a42,#161618 72%)}#x{background:#1d1d21}#vs button[aria-pressed=true]{border-color:var(--c2)}#cu div{background:#1b1b1e}
+.wa{box-shadow:0 6px 22px #0b7a4355}
+#pal,.pal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}#pal button,.pal button{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 14px 6px 8px;border:1px solid #3a3a40;border-radius:99px;background:#18181b;font-weight:600}.pal button[aria-pressed=true]{border-color:#fff}#pal i{width:46px;height:20px;border-radius:99px}
+</style>
+<style>
+/* ===== Estilos del catálogo ===== */
+/* Minimalista Apple: portada negra como las páginas de los Pro, el resto gris claro */
+:root[data-skin=apple]{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;--pic:#fff;--rosa:#fff}
+[data-skin=apple] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+[data-skin=apple] :is(h1,h2,h3,.abril,.precio,#pr){font-family:inherit;letter-spacing:-.022em;font-weight:600}
+[data-skin=apple] header{background:#000;color:#f5f5f7;text-align:center;padding-block:28px 56px}[data-skin=apple] header img{margin:0 auto;object-position:center;height:clamp(52px,8vw,76px)}
+[data-skin=apple] header h1{text-shadow:none;margin:34px auto 0;font-size:clamp(40px,7.4vw,72px);line-height:1.05}[data-skin=apple] header p{margin:14px auto 0;color:#a1a1a6;font-size:clamp(17px,2.2vw,21px)}
+[data-skin=apple] footer{background:#f5f5f7;color:#1d1d1f;border-top:1px solid #d2d2d7}[data-skin=apple] footer a{color:#0066cc}[data-skin=apple] footer h2{font-size:17px}
+[data-skin=apple] .neon,[data-skin=apple] #lista h2::after{display:none}[data-skin=apple] #lista h2{font-size:34px;margin-top:44px}
+[data-skin=apple] #filtro{background:#ffffffd9;backdrop-filter:saturate(180%) blur(20px);border-color:#d2d2d7}[data-skin=apple] #marcas{justify-content:safe center}
+[data-skin=apple] #marcas button{background:none;border:0;border-radius:99px;font-weight:400;font-size:15px;color:#1d1d1f}[data-skin=apple] #marcas button:hover{color:#0066cc}[data-skin=apple] #marcas button[aria-pressed=true]{background:#1d1d1f;color:#fff}
+[data-skin=apple] #bus :is(input,select){background:#fff;border-color:#d2d2d7;border-radius:12px}
+[data-skin=apple] .eq{background:#fff;border:0;border-radius:18px;padding:16px 14px 20px;align-items:center;text-align:center;box-shadow:none;gap:6px}[data-skin=apple] .eq:hover{box-shadow:0 4px 24px #00000014;transform:scale(1.015)}
+[data-skin=apple] .eq::after{content:"Ver opciones ›";color:#0066cc;font-size:15px;margin-top:4px}[data-skin=apple] .eq h3{font-size:19px}
+[data-skin=apple] .foto{background:#fff}[data-skin=apple] .foto svg{color:#d2d2d7}
+[data-skin=apple] .precio,[data-skin=apple] #pr{background:none;box-shadow:none;padding:0;color:#1d1d1f;font-weight:400;font-size:17px}[data-skin=apple] .precio small{font:inherit}[data-skin=apple] .precio.con{color:#6e6e73}
+[data-skin=apple] #pr{font-size:34px;font-weight:600}[data-skin=apple] .of{background:#bf4800;color:#fff;border-radius:99px}
+[data-skin=apple] .wa{background:#0071e3;border-radius:99px;box-shadow:none;font-weight:400}[data-skin=apple] .wa:hover{background:#0077ed}
+[data-skin=apple] dialog{background:#fff;border:0;border-radius:20px}[data-skin=apple] #fi>.foto{background:#f5f5f7}[data-skin=apple] #x{background:#e8e8ed;border:0;color:#1d1d1f}
+[data-skin=apple] #vs button{border-color:#d2d2d7;border-radius:12px}[data-skin=apple] #vs button[aria-pressed=true]{border-color:#0071e3}[data-skin=apple] #cu div{background:#f5f5f7;border:0}
+[data-skin=apple] .pal button{background:#fff;border-color:#d2d2d7}[data-skin=apple] .pal button[aria-pressed=true]{border-color:#0071e3}
+
+/* Cartel neón: letras y bordes como tubos de luz sobre pared oscura */
+:root[data-skin=cartel]{--bg:#0d0c11;--ink:#f6f4ff;--soft:#b3adc4;--line:#2b2835;--pic:#121117}
+[data-skin=cartel] body{background-color:#0d0c11;background-image:linear-gradient(#ffffff06 2px,transparent 2px),linear-gradient(90deg,#ffffff05 2px,transparent 2px);background-size:84px 42px,84px 84px}
+[data-skin=cartel] :is(header,footer){background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--c3) 22%,transparent),transparent 60%),#0d0c11}
+[data-skin=cartel] :is(h1,h2,h3,.precio,#pr,#nm){font-family:"Tilt Neon","League Spartan",sans-serif;font-weight:400;letter-spacing:.01em;color:#fff;text-shadow:0 0 3px #fff,0 0 9px var(--c2),0 0 20px var(--c2),0 0 42px var(--c3)}
+[data-skin=cartel] header h1{animation:parpadeo 7s infinite}[data-skin=cartel] header img{filter:drop-shadow(0 0 6px var(--c2)) drop-shadow(0 0 16px var(--c3))}
+@keyframes parpadeo{0%,18%,20.5%,22%,62%,64%,100%{opacity:1}19%,21%,63%{opacity:.45}}
+[data-skin=cartel] .neon{height:4px;border-radius:4px;margin-inline:max(4vw,16px);background:var(--c2);box-shadow:0 0 6px #fff,0 0 14px var(--c2),0 0 30px var(--c3)}
+[data-skin=cartel] #filtro{background:#0d0c11ee}[data-skin=cartel] #lista h2::after{height:3px;border-radius:3px;background:var(--c3);box-shadow:0 0 8px var(--c3)}
+[data-skin=cartel] :is(#marcas button,.pal button){background:none;border:2px solid var(--c2);box-shadow:0 0 6px var(--c2),inset 0 0 6px color-mix(in srgb,var(--c2) 60%,transparent);color:#fff}
+[data-skin=cartel] :is(#marcas button,.pal button)[aria-pressed=true]{background:var(--c2);color:#0d0c11;box-shadow:0 0 12px var(--c2),0 0 26px var(--c3)}
+[data-skin=cartel] #bus :is(input,select){background:#141219;border:2px solid #3a3548;border-radius:14px}
+[data-skin=cartel] .eq{background:#121117cc;border:2px solid var(--c2);border-radius:24px;box-shadow:0 0 7px var(--c2),inset 0 0 10px color-mix(in srgb,var(--c2) 45%,transparent)}
+[data-skin=cartel] .eq:hover{box-shadow:0 0 10px #fff,0 0 22px var(--c2),0 0 44px var(--c3),inset 0 0 14px var(--c2);transform:translateY(-3px)}
+[data-skin=cartel] .foto{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c3) 16%,#17151d),#121117 70%);border-radius:18px}
+[data-skin=cartel] .precio,[data-skin=cartel] #pr{background:none;border:2px solid #fff;border-radius:99px;box-shadow:0 0 6px #fff,0 0 14px var(--c1),inset 0 0 8px var(--c1)}[data-skin=cartel] .precio small{font-family:Archivo,sans-serif;text-shadow:none}
+[data-skin=cartel] .of{background:none;border:2px solid var(--c1);box-shadow:0 0 8px var(--c1);color:#fff}
+[data-skin=cartel] dialog{background:#0f0e14;border:2px solid var(--c2);box-shadow:0 0 18px var(--c2),0 0 50px var(--c3)}[data-skin=cartel] #vs button[aria-pressed=true]{border-color:var(--c2);box-shadow:0 0 8px var(--c2)}
+[data-skin=cartel] #cu div{background:#141219;border-color:#3a3548}[data-skin=cartel] .wa{box-shadow:0 0 10px #2fe07a,0 0 24px #0b7a43}
+
+/* Retro 95 */
+:root[data-skin=retro]{color-scheme:light;--bg:#c0c0c0;--ink:#000;--soft:#303030;--line:#808080;--pic:#fff;--rosa:#ffffe1}
+[data-skin=retro] body{font-family:Tahoma,Verdana,"MS Sans Serif",sans-serif;background:#008080}
+[data-skin=retro] main,[data-skin=retro] #filtro,[data-skin=retro] .band:has(#bus),[data-skin=retro] .band:has(#nota){background:#c0c0c0}
+[data-skin=retro] main{padding-top:1px}[data-skin=retro] :is(h1,h2,h3,.abril,.precio){font-family:inherit;letter-spacing:0}
+[data-skin=retro] :is(header,footer){background:linear-gradient(90deg,#000080,#1084d0)}[data-skin=retro] header h1{text-shadow:2px 2px 0 #000}
+[data-skin=retro] .neon{height:4px;background:#c0c0c0;box-shadow:none;border-top:2px solid #fff;border-bottom:2px solid #808080}
+[data-skin=retro] #lista h2::after{background:#808080;height:2px;box-shadow:0 2px 0 #fff}
+[data-skin=retro] :is(#marcas button,.eq,.wa,#x,#vs button,#pal button,#cu div){border-radius:0;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;color:#000;box-shadow:none}
+[data-skin=retro] :is(#marcas button,#vs button,#pal button)[aria-pressed=true]{border-color:#404040 #fff #fff #404040;background:#a8a8a8;color:#000;font-weight:700}
+[data-skin=retro] .eq:hover{transform:none;box-shadow:none;outline:1px dotted #000;outline-offset:-6px}
+[data-skin=retro] .foto{border-radius:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080}
+[data-skin=retro] #bus :is(input,select){border-radius:0;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080}
+[data-skin=retro] .precio,[data-skin=retro] #pr{background:#ffffe1;border:1px solid #000;border-radius:0;box-shadow:none;font-weight:700}[data-skin=retro] .of{background:#000080;color:#fff;border-radius:0}
+[data-skin=retro] dialog{border-radius:0;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff}[data-skin=retro] #fi>.foto{background:#fff}
+[data-skin=retro] #nm{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:6px 10px;font-size:22px}[data-skin=retro] #x{width:36px;height:36px;font-weight:700}
+
+/* Aero, como Windows 7 */
+:root[data-skin=aero]{color-scheme:light;--bg:#e8f4ff;--ink:#132a40;--soft:#3d5a75;--line:#a9cbe8;--pic:#fff;--rosa:#d8f5c4}
+[data-skin=aero] body{font-family:"Segoe UI",Archivo,system-ui,sans-serif;background:linear-gradient(180deg,#9fd3ff,#e8f4ff 420px,#f7fbff) fixed}
+[data-skin=aero] :is(h1,h2,h3,.abril,.precio){font-family:inherit;letter-spacing:0}
+[data-skin=aero] :is(header,footer){background:linear-gradient(180deg,#ffffff55,#ffffff00 50%),linear-gradient(180deg,#2d8fe0,#0a4f9e)}
+[data-skin=aero] .neon{height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 14px #fff}
+[data-skin=aero] #filtro{background:#ffffffb3;backdrop-filter:blur(10px)}[data-skin=aero] #lista h2::after{background:linear-gradient(90deg,#5aa9e6,transparent)}
+[data-skin=aero] :is(#marcas button,#pal button,#vs button){background:linear-gradient(#fbfdff 0 50%,#e3f1fd 50%,#d3e9fb);border:1px solid #79aedb;border-radius:5px;color:#132a40}
+[data-skin=aero] :is(#marcas button,#pal button,#vs button)[aria-pressed=true]{background:linear-gradient(#e6f5ff 0 50%,#b4dffb 50%,#8fcdf7);border-color:#2b7bc4;box-shadow:0 0 8px #5ab4ff}
+[data-skin=aero] #bus :is(input,select){background:#fff;border-color:#79aedb;border-radius:4px}
+[data-skin=aero] .eq{background:linear-gradient(180deg,#ffffffee,#ffffffaa);border:1px solid #fff;box-shadow:0 0 0 1px #9cc6ea,0 6px 18px #0a4f9e22;border-radius:10px}
+[data-skin=aero] .eq:hover{box-shadow:0 0 0 1px #3d97e0,0 0 18px #5ab4ff88}[data-skin=aero] .foto{background:radial-gradient(circle at 50% 30%,#fff,#e4f2fd);border-radius:6px}[data-skin=aero] .foto svg{color:#7ba6c9}
+[data-skin=aero] .precio,[data-skin=aero] #pr{background:linear-gradient(#f2ffe8 0 50%,#c9f2a6 50%,#b6eb8a);border:1px solid #6cb33e;color:#183b07;box-shadow:none}
+[data-skin=aero] .wa{background:linear-gradient(#7fe07a 0 50%,#2fb52a 50%,#1f9a1b);border:1px solid #17730f;box-shadow:0 0 10px #2fb52a66}
+[data-skin=aero] dialog{background:#ffffffeb;backdrop-filter:blur(12px);border:1px solid #9cc6ea;border-radius:10px}[data-skin=aero] #fi>.foto{background:radial-gradient(circle,#fff,#dcedfb)}
+[data-skin=aero] #x{background:linear-gradient(#f5a59a 0 50%,#d9412b 50%);color:#fff;border-color:#8c1c0c;border-radius:5px}[data-skin=aero] #cu div{background:#fff;border-color:#a9cbe8}
+
+/* Consola: azul profundo y tipografía liviana */
+:root[data-skin=consola]{--bg:#05102a;--ink:#eef4ff;--soft:#9fb4d8;--line:#1d3566;--pic:#0b1d45;--rosa:#ffffff}
+[data-skin=consola] body{font-family:Outfit,Archivo,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#0a3b96,#05102a 640px) #05102a}
+[data-skin=consola] :is(h1,h2,h3,.abril){font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.01em}[data-skin=consola] header h1{font-weight:200}
+[data-skin=consola] :is(header,footer){background:radial-gradient(ellipse at 80% -20%,#3d8bff88,transparent 55%),radial-gradient(ellipse at 10% 130%,#0062ff55,transparent 50%),linear-gradient(160deg,#0a3f9e,#061638)}
+[data-skin=consola] .neon{height:2px;background:linear-gradient(90deg,transparent,#8cc2ff,transparent);box-shadow:0 0 16px #3d8bff}
+[data-skin=consola] #filtro{background:#05102ae6}[data-skin=consola] #lista h2::after{background:linear-gradient(90deg,#3d8bff,transparent)}
+[data-skin=consola] #marcas button{background:#0b1d45;border-color:#1d3566}[data-skin=consola] #marcas button[aria-pressed=true]{background:#fff;color:#05102a}
+[data-skin=consola] #bus :is(input,select){background:#0b1d45;border-color:#1d3566}
+[data-skin=consola] .eq{background:#0a1a3f;border-color:#1a3366;border-radius:14px}[data-skin=consola] .eq:hover{border-color:#8cc2ff;box-shadow:0 0 0 2px #8cc2ff,0 0 30px #3d8bff66;transform:scale(1.03)}
+[data-skin=consola] .foto{background:radial-gradient(circle at 50% 35%,#163a80,#0a1a3f 70%)}[data-skin=consola] .precio{font-family:Outfit,sans-serif;font-weight:600;color:#05102a}
+[data-skin=consola] dialog{background:#081834;border-color:#1d3566}[data-skin=consola] #fi>.foto{background:radial-gradient(circle,#1b4596,#081834 72%)}[data-skin=consola] #cu div{background:#0b1d45}[data-skin=consola] #vs button[aria-pressed=true]{border-color:#8cc2ff}
+
+/* Gamer: negro, esquinas cortadas y brillo del color elegido */
+:root[data-skin=gamer]{--bg:#060708;--ink:#eaffea;--soft:#9aa5a0;--line:#1f2622;--pic:#0d1012}
+[data-skin=gamer] :is(h1,h2,h3){font-family:Orbitron,"League Spartan",sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:800}[data-skin=gamer] header h1{text-shadow:0 0 18px var(--c2)}
+[data-skin=gamer] .eq h3{font-size:16px}[data-skin=gamer] :is(header,footer){background-color:#0a0c0d;background-image:linear-gradient(0deg,#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),radial-gradient(circle at 85% 0,color-mix(in srgb,var(--c2) 35%,transparent),transparent 50%);background-size:24px 24px,24px 24px,auto}
+[data-skin=gamer] #filtro{background:#060708ee}
+[data-skin=gamer] #marcas button{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-inline:22px;background:#12161a;border:0;text-transform:uppercase;font-size:14px;letter-spacing:.05em}[data-skin=gamer] #marcas button[aria-pressed=true]{background:var(--c2);color:#000}
+[data-skin=gamer] #bus :is(input,select){border-radius:0;background:#0d1012;border-color:#232b27}
+[data-skin=gamer] .eq{border-radius:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);background:linear-gradient(160deg,#121619,#080a0b);border:0}
+[data-skin=gamer] .eq:hover{box-shadow:none;transform:translateY(-3px);background:linear-gradient(160deg,color-mix(in srgb,var(--c2) 22%,#121619),#080a0b)}
+[data-skin=gamer] .foto{border-radius:0;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c2) 18%,#14181b),#0a0c0d 70%)}
+[data-skin=gamer] .precio,[data-skin=gamer] #pr{font-family:Orbitron,sans-serif;font-weight:800;border-radius:0;background:var(--c2);color:#000;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-inline:14px;box-shadow:none}
+[data-skin=gamer] .wa{border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);text-transform:uppercase;letter-spacing:.05em}
+[data-skin=gamer] dialog{border-radius:0;background:#0a0c0d;border:1px solid var(--c3)}[data-skin=gamer] :is(#vs button,#cu div,#x){border-radius:0}
+@media(max-width:400px){[data-skin=gamer] .eq h3{font-size:14px}[data-skin=gamer] .eq .precio{font-size:15px}}
+</style>
+
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),D=window.CATALOGO,TEL='5493543659379';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pe=n=>'$'+Math.round(n).toLocaleString('es-AR'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`,d=new Date(),hoy=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// Las ofertas vencidas vuelven solas al precio normal
+for(const e of D.equipos)for(const v of e.v)if(v.of&&v.h<hoy){v.p=v.nm??null;v.of=0}
+// Qué secciones ven los clientes: lo fija la actualización según lo que elegiste en #colores
+const MOSTRAR_FIJO=['celulares'],SOLO_FOTO=false,CATS={celulares:'Celulares',tablets:'Tablets',computadoras:'Computadoras',relojes:'Relojes',auriculares:'Auriculares',consolas:'Consolas y joysticks',accesorios:'Cargadores y accesorios',otros:'Otros (perfumes, etc.)'},TODO=D.equipos.slice();
+let mostrar=MOSTRAR_FIJO.slice(),soloF=SOLO_FOTO;const filtrar=()=>{D.equipos=TODO.filter(e=>mostrar.includes(e.cat||'celulares')&&(!soloF||e.foto))};filtrar();
+const ORD=['iPhone','Samsung','Motorola','Xiaomi','Otras marcas','Tablets','Computadoras','Relojes','Auriculares','Gaming','Accesorios','Otros'],min=e=>{const p=e.v.map(v=>v.p).filter(p=>p!=null);return p.length?Math.min(...p):null};
+const L='fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const IC={celular:`<svg viewBox="0 0 100 190" ${L}><rect x="5" y="5" width="90" height="180" rx="16"/><rect x="15" y="15" width="38" height="46" rx="11"/><circle cx="27" cy="28" r="6"/><circle cx="27" cy="48" r="6"/><circle cx="42" cy="38" r="5"/></svg>`,
+tablet:`<svg viewBox="0 0 140 190" ${L}><rect x="5" y="5" width="130" height="180" rx="12"/><rect x="15" y="15" width="110" height="160" rx="5"/></svg>`,
+reloj:`<svg viewBox="0 0 100 190" ${L}><path d="M28 50 34 6h32l6 44M28 140l6 44h32l6-44"/><rect x="12" y="50" width="76" height="90" rx="22"/><path d="M50 76v20l13 10M92 84v20"/></svg>`,
+auricular:`<svg viewBox="0 0 170 170" ${L}><path d="M20 100V85a65 65 0 0 1 130 0v15"/><rect x="10" y="96" width="34" height="56" rx="15"/><rect x="126" y="96" width="34" height="56" rx="15"/></svg>`,
+consola:`<svg viewBox="0 0 220 120" ${L}><rect x="5" y="10" width="210" height="100" rx="22"/><rect x="50" y="10" width="120" height="100"/><circle cx="27" cy="42" r="9"/><circle cx="193" cy="78" r="9"/></svg>`,
+joystick:`<svg viewBox="0 0 200 140" ${L}><path d="M50 15h100c24 0 34 50 40 88 4 28-24 34-38 12l-14-22H62l-14 22c-14 22-42 16-38-12C16 65 26 15 50 15z"/><path d="M52 40v24M40 52h24"/><circle cx="148" cy="52" r="11"/></svg>`,
+lapiz:`<svg viewBox="0 0 60 190" ${L}><path d="M18 8h24v138L30 182 18 146z"/><path d="M18 146h24M18 28h24"/></svg>`,
+compu:`<svg viewBox="0 0 200 140" ${L}><rect x="30" y="10" width="140" height="92" rx="8"/><path d="M8 118h184l-10 14H18z"/></svg>`,otro:`<svg viewBox="0 0 160 160" ${L}><path d="M20 50 80 20l60 30v60l-60 30-60-30z"/><path d="M20 50l60 30 60-30M80 80v70"/></svg>`,cargador:`<svg viewBox="0 0 120 150" ${L}><rect x="15" y="45" width="90" height="96" rx="16"/><path d="M42 45V12M78 45V12"/><rect x="48" y="120" width="24" height="9" rx="4"/></svg>`};
+const foto=e=>e.foto?`<img src="${esc(e.foto)}" alt="${esc(e.m)}" loading="lazy">`:IC[e.tipo]||IC.celular;
+let marca='',act=null,iv=0;
+const maxC=D.tasas.find(t=>t.n===12)||D.tasas[D.tasas.length-1];
+function tarjeta(e){const p=min(e),varios=new Set(e.v.map(v=>v.p)).size>1;
+ return`<button type="button" class="eq" data-id="${esc(e.id)}"><span class="foto">${foto(e)}${e.v.some(v=>v.of)?'<span class="of">Oferta</span>':''}</span><h3>${esc(e.m)}</h3>${p!=null?`<span class="precio">${varios?'<small>Desde</small> ':''}${pe(p)}</span><span class="soft">${maxC.n} cuotas de ${pe(p*(1+maxC.t/100)/maxC.n)}</span>`:'<span class="precio con">Consultar precio</span>'}</button>`}
+function ver(){
+ const t=norm($('q').value).split(/\s+/).filter(Boolean),h=+$('hasta').value,o=$('orden').value;
+ let l=D.equipos.filter(e=>(!marca||e.marca===marca)&&t.every(x=>norm(e.marca+' '+e.m+' '+e.v.map(v=>v.t).join(' ')).includes(x))&&(!h||(min(e)??1e12)<=h));
+ const s=o==='mayor'?-1:1;if(o!=='marca')l=[...l].sort((a,b)=>min(a)==null?1:min(b)==null?-1:s*(min(a)-min(b)));
+ $('lista').innerHTML=o==='marca'?ORD.map(m=>[m,l.filter(e=>e.marca===m)]).filter(x=>x[1].length).map(([m,x])=>`<section><h2>${esc(m)}</h2><div class="grilla">${x.map(tarjeta).join('')}</div></section>`).join(''):l.length?`<h2>${esc(marca||'Todos')}</h2><div class="grilla">${l.map(tarjeta).join('')}</div>`:'';
+ $('nada').hidden=!!l.length;$('waN').href=wa('Hola! Busco este equipo: '+($('q').value||''));
+ $('marcas').innerHTML=['',...ORD.filter(m=>D.equipos.some(e=>e.marca===m))].map(m=>`<button type="button" data-m="${esc(m)}" aria-pressed="${m===marca}">${m||'Todo'}</button>`).join('')}
+function ficha(){const v=act.v[iv];$('nm').textContent=act.m;$('ff').innerHTML=foto(act);
+ $('vs').innerHTML=act.v.length>1||v.t!=='Único'?act.v.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===iv}"><span>${esc(x.t)}</span><span>${x.p!=null?pe(x.p):'Consultar'}</span></button>`).join(''):'';
+ $('pr').textContent=v.p!=null?pe(v.p):'Consultanos el precio';$('pn').textContent=[v.p!=null?'Precio de contado o transferencia.':'',v.of?(v.h===hoy?'Oferta solo por hoy.':'Oferta hasta el '+v.h.split('-').reverse().slice(0,2).join('/')+'.'):'',v.c?'Colores: '+v.c+'.':''].filter(Boolean).join(' ');
+ $('cub').hidden=v.p==null;$('cu').innerHTML=v.p!=null?D.tasas.map(t=>`<div>${+t.n} cuotas de<b>${pe(v.p*(1+t.t/100)/t.n)}</b></div>`).join(''):'';
+ const q=act.m+(v.t!=='Único'?` (${v.t})`:'');$('waE').href=wa(v.p!=null?`Hola! Vi en el catálogo el ${q} a ${pe(v.p)}. ¿Lo tienen disponible?`:`Hola! ¿Qué precio tiene el ${q}?`)}
+const abrir=id=>{const e=D.equipos.find(e=>e.id===id);if(!e)return false;act=e;iv=0;ficha();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;return true};
+const porHash=()=>{if(verPal())return;const i=location.hash.slice(1);if(!i||!abrir(i)){if($('dlg').open)$('dlg').close()}};
+$('lista').onclick=e=>{const b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id};
+$('vs').onclick=e=>{const b=e.target.closest('[data-i]');if(b){iv=+b.dataset.i;ficha()}};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onclose=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+$('marcas').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;marca=b.dataset.m;const x=$('marcas').scrollLeft;ver();$('marcas').scrollLeft=x;const y=$('bus').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo(0,y)};
+$('q').oninput=$('hasta').onchange=$('orden').onchange=ver;addEventListener('hashchange',porHash);
+// Paletas: tres tonos parecidos que arman el brillo, la tira y los detalles
+const PAL={violeta:['Blanco y violeta','#ffffff','#c9a7ff','#8b4dff'],blanco:['Blanco brillo','#ffffff','#e4e4ec','#b9b9c6'],rosa:['Rosa, lila y violeta','#ff6fb8','#d27bff','#8b4dff'],azul:['Turquesa, celeste y azul','#35f0dc','#3fb2ff','#3a5cff'],fuego:['Amarillo, naranja y rojo','#ffd23f','#ff8a1f','#ff3b30'],verde:['Lima, verde y esmeralda','#c6ff4a','#46f28f','#14b886'],menta:['Menta y aqua','#d6fff2','#5ff2c8','#10b39a'],celeste:['Celeste y blanco','#ffffff','#9fd8ff','#3aa0ff'],dorado:['Dorado y champagne','#fff3c4','#e6c06a','#b8862b'],plata:['Plata y grafito','#ffffff','#c7ccd4','#6b7280'],rojo:['Rojo intenso','#ff9a9a','#ff3b3b','#b3001b'],atardecer:['Atardecer','#ffd36e','#ff7a7a','#c04dff'],gamer:['Verde gamer','#d4ffd0','#39ff14','#00b34a'],multi:['Multicolor','#33f08a','#ff4fa3','#38a8ff']},PAL_FIJA='violeta',SKIN_FIJA='neon',SK={neon:'Neón oscuro',apple:'Minimalista Apple',cartel:'Cartel neón',consola:'Consola azul',gamer:'Gamer',aero:'Aero',retro:'Retro 95'};
+const usarSkin=k=>{document.documentElement.dataset.skin=SK[k]?k:SKIN_FIJA;$('skn').innerHTML=Object.entries(SK).map(([i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===document.documentElement.dataset.skin}">${n}</button>`).join('')};
+let skK=SKIN_FIJA;try{skK=localStorage.skinPrueba||SKIN_FIJA}catch{}
+$('skn').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;skK=b.dataset.s;try{localStorage.skinPrueba=skK}catch{}usarSkin(skK)};
+const usar=k=>{const c=PAL[k]||PAL[PAL_FIJA],r=document.documentElement.style;['--c1','--c2','--c3'].forEach((v,i)=>r.setProperty(v,c[i+1]));r.setProperty('--neon',k==='multi'?'linear-gradient(90deg,#33f08a,#f5ee4f,#ff4fa3,#a64dff,#38a8ff)':'');pinPal(k)};
+const pinPal=k=>$('pal').innerHTML=Object.entries(PAL).map(([i,c])=>`<button type="button" data-p="${i}" aria-pressed="${i===k}"><i style="background:${i==='multi'?'linear-gradient(90deg,#33f08a,#f5ee4f,#ff4fa3,#a64dff,#38a8ff)':`linear-gradient(90deg,${c[1]},${c[2]},${c[3]})`}"></i>${c[0]}</button>`).join('');
+let palK=PAL_FIJA;try{palK=localStorage.palPrueba||PAL_FIJA}catch{}
+$('pal').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;palK=b.dataset.p;try{localStorage.palPrueba=palK}catch{}usar(palK)};
+// La prueba de colores aparece solo abriendo el catálogo con #colores al final
+const verCats=()=>{const n=c=>TODO.filter(e=>(e.cat||'celulares')===c&&(!soloF||e.foto)).length;$('cats').innerHTML=Object.entries(CATS).filter(([c])=>TODO.some(e=>(e.cat||'celulares')===c)).map(([c,t])=>`<button type="button" data-c="${c}" aria-pressed="${mostrar.includes(c)}">${t} (${n(c)})</button>`).join('')+`<button type="button" data-f="1" aria-pressed="${soloF}">Solo los que tienen foto</button>`};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)soloF=!soloF;else{const c=b.dataset.c;mostrar=mostrar.includes(c)?mostrar.filter(x=>x!==c):[...mostrar,c]}filtrar();if(!D.equipos.some(e=>e.marca===marca))marca='';verCats();ver()};
+const PIN_H='e1f1c920ece945f8a4b44ceb84ead51aecdfc38eae6cdb971a87f6bcc4b11e72';let pinOk=false;try{pinOk=sessionStorage.getItem('pinCol')===PIN_H}catch{}
+const hashPin=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const probarPin=async()=>{const h=await hashPin($('pinI').value.trim());if(h===PIN_H){pinOk=true;try{sessionStorage.setItem('pinCol',h)}catch{}$('pinB').hidden=true;verPal()}else{$('pinM').textContent='PIN incorrecto';$('pinI').value='';$('pinI').focus()}};
+$('pinOk').onclick=probarPin;$('pinI').onkeydown=e=>{if(e.key==='Enter')probarPin()};
+const verPal=()=>{if(location.hash==='#colores'&&!pinOk){$('palB').hidden=true;$('pinB').hidden=false;$('pinB').scrollIntoView();$('pinI').focus();return true}if(location.hash==='#colores'){$('palB').hidden=false;verCats();usar(palK);usarSkin(skK);$('palB').scrollIntoView();return true}};
+// Guarda la combinación elegida; se aplica a los clientes en la próxima actualización del catálogo
+$('elegir').onclick=async()=>{$('eok').textContent='Guardando…';try{const db=await window.claude?.use?.('db');if(!db)throw 0;await db.doc('eleccion/actual').set({skin:skK,pal:palK,mostrar,soloFoto:soloF,at:new Date().toISOString()});$('eok').textContent=`Elegido: ${SK[skK]} con ${PAL[palK][0]}, mostrando ${mostrar.map(c=>CATS[c].toLowerCase()).join(', ')||'nada'}${soloF?', solo con foto':''}. Se aplica en la próxima actualización.`}catch(e){console.error(e);$('eok').textContent='No se pudo guardar. Entrá con tu cuenta de Claude y probá de nuevo.'}};
+$('waF').href=wa('Hola! Les escribo desde el catálogo.');
+$('nota').textContent='Precios actualizados el '+new Date(D.at).toLocaleDateString('es-AR')+', sujetos a cambios y disponibilidad. Cuotas fijas con tarjeta de crédito, sujetas al límite disponible.';
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,h:$('hasta').value,o:$('orden').value,marca}));
+const ini=s=>{if(s?.q)$('q').value=s.q;if(s?.h)$('hasta').value=s.h;if(s?.o)$('orden').value=s.o;marca=s?.marca||'';ver();try{if(location.hash!=='#colores'){localStorage.removeItem('palPrueba');localStorage.removeItem('skinPrueba')}}catch{}usar(PAL_FIJA);usarSkin(SKIN_FIJA);porHash()};hot?.ready?hot.ready(ini):ini(hot?.data);
+}
+</script></body></html>
