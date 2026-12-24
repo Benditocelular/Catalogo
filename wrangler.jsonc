@@ -1,10 +1,16 @@
 {
   "name": "catalogo",
+  "main": "servicio/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
     { "pattern": "benditocelular.com.ar", "custom_domain": true },
     { "pattern": "www.benditocelular.com.ar", "custom_domain": true }
   ],
-  "assets": { "directory": "./" }
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // Solo estas dos direcciones pasan por el servicio del dólar
+    "run_worker_first": ["/dolar", "/mcp"]
+  }
 }
